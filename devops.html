@@ -117,6 +117,7 @@
             }
 
             body {
+                margin: 0 !important;
                 background-color: white;
                 font-family: Arial, Helvetica, sans-serif !important;
             }
@@ -133,12 +134,29 @@
             }
 
             .resume-container {
+                box-sizing: border-box !important;
                 box-shadow: none !important;
                 transform: none !important;
                 margin: 0 !important;
-                width: 100% !important;
-                max-width: 100% !important;
+                width: 210mm !important;
+                max-width: 210mm !important;
                 padding: 5mm 12mm !important;
+                overflow: visible !important;
+            }
+
+            .resume-container .grid {
+                display: block !important;
+            }
+
+            #resume > section:nth-of-type(5) > ul {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                column-gap: 1rem !important;
+            }
+
+            #resume.classic-template > section:nth-of-type(5) > ul {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
             }
 
             @page {
@@ -172,6 +190,142 @@
             position: relative;
         }
 
+        #resume.classic-template {
+            display: flex;
+            flex-direction: column;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 10.5pt;
+            line-height: 1.25;
+            color: #111;
+            box-shadow: none;
+        }
+
+        #resume.classic-template > header {
+            margin-bottom: 0.55rem;
+        }
+
+        #resume.classic-template > header #user-name {
+            font-size: 20pt;
+            line-height: 1.05;
+            letter-spacing: 0;
+            text-transform: none;
+        }
+
+        #resume.classic-template > header #user-role {
+            margin-top: 0.15rem;
+            font-size: 10pt;
+            color: #111;
+        }
+
+        #resume.classic-template > header > div {
+            font-size: 9.5pt;
+            color: #111;
+            font-weight: 400;
+        }
+
+        #resume.classic-template > section {
+            margin-bottom: 0.45rem;
+        }
+
+        #resume.classic-template > section:nth-of-type(1) > div {
+            font-size: 10.5pt;
+        }
+
+        #resume .skill-label {
+            width: 16rem;
+            flex: 0 0 16rem;
+        }
+
+        #resume.classic-template > section:nth-of-type(1) { order: 6; }
+        #resume.classic-template > section:nth-of-type(2) { order: 2; }
+        #resume.classic-template > section:nth-of-type(3) { order: 3; }
+        #resume.classic-template > section:nth-of-type(4) { order: 5; }
+        #resume.classic-template > section:nth-of-type(5) { order: 4; }
+        #resume.classic-template > section:nth-of-type(6) { order: 1; }
+
+        #resume.classic-template .section-title {
+            margin-bottom: 0.22rem;
+            padding-bottom: 0.08rem;
+            border-bottom: 1px solid #555;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 11pt;
+            font-variant: small-caps;
+            letter-spacing: 0;
+            text-transform: none;
+            color: #111;
+        }
+
+        #resume.classic-template .item-group {
+            margin-bottom: 0.28rem;
+            margin-left: 0;
+            padding-left: 0;
+        }
+
+        #resume.classic-template .item-group > .flex {
+            font-size: 10.5pt;
+        }
+
+        #resume.classic-template .editable:hover,
+        #resume.classic-template .editable:focus {
+            border-color: transparent;
+            background: transparent;
+        }
+
+        #resume.classic-template .resume-list {
+            margin-top: 0.08rem;
+            margin-left: 1rem;
+            font-size: 10.5pt;
+            line-height: 1.25;
+        }
+
+        #resume.classic-template .resume-list li {
+            margin-bottom: 0.04rem;
+        }
+
+        #resume.classic-template .github-link,
+        #resume.classic-template a {
+            color: #111 !important;
+            text-decoration: underline;
+        }
+
+        #resume.classic-template .github-link {
+            font-size: 9.5pt;
+        }
+
+        .project-stack {
+            display: block;
+            color: #4b5563;
+            font-size: 0.72rem;
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .internship-dates {
+            font-size: 0.72rem;
+            font-weight: 500;
+            color: #4b5563;
+        }
+
+        #resume.classic-template .project-stack {
+            color: #333;
+            font-size: 9pt;
+        }
+
+        #resume.classic-template .grid {
+            display: block;
+        }
+
+        #resume.classic-template .grid > li {
+            font-size: 10pt;
+            margin-bottom: 0.08rem;
+        }
+
+        #resume.classic-template > section:nth-of-type(5) > ul {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 0.5rem;
+        }
+
         .editable {
             border: 1px solid transparent;
             transition: all 0.2s;
@@ -197,6 +351,16 @@
             font-size: 0.85rem;
             letter-spacing: 0.05em;
             color: #111827;
+        }
+
+        #resume.blue-section-headings .section-title {
+            color: #1d4ed8 !important;
+        }
+
+        #resume .highlight-link {
+            color: #1d4ed8 !important;
+            font-weight: 700;
+            text-decoration: underline;
         }
 
         .item-group {
@@ -358,7 +522,25 @@
         <div>
             <h1 class="text-lg font-bold text-gray-800">SDE Resume Builder</h1>
         </div>
-        <div class="flex gap-2">
+        <div class="flex items-center gap-3">
+            <label class="no-print flex items-center gap-1.5 text-xs font-medium text-gray-700">
+                Resume style
+                <select id="resume-template" onchange="setResumeTemplate(this.value)"
+                    class="rounded border border-gray-300 bg-white px-2 py-1">
+                    <option value="modern">Current</option>
+                    <option value="classic">Classic</option>
+                </select>
+            </label>
+            <label class="no-print flex items-center gap-1.5 text-xs font-medium text-gray-700">
+                <input id="show-role-title" type="checkbox" checked onchange="toggleRoleTitle(this.checked)"
+                    class="accent-blue-600">
+                Show role title
+            </label>
+            <label class="no-print flex items-center gap-1.5 text-xs font-medium text-gray-700">
+                <input id="blue-section-headings" type="checkbox" checked
+                    onchange="toggleBlueSectionHeadings(this.checked)" class="accent-blue-600">
+                Blue section headings
+            </label>
             <button onclick="downloadDocx()"
                 class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-1.5 px-4 rounded shadow transition-all flex items-center gap-2 text-xs">
                 Download .DOCX
@@ -370,7 +552,7 @@
         </div>
     </div>
 
-    <div class="resume-container" id="resume">
+    <div class="resume-container blue-section-headings" id="resume">
         <!-- Header -->
         <header class="text-center mb-3" itemscope itemtype="https://schema.org/Person">
             <h1 id="user-name" class="text-2xl font-bold uppercase tracking-tight editable" contenteditable="true">SRI
@@ -391,11 +573,11 @@
                     <span>|</span>
                     <a href="https://siddu.pages.dev/" class="editable print-visible" contenteditable="true"
                         aria-label="Portfolio website" data-field="portfolio">siddu.pages.dev</a>
-                    <span>|</span>
+                </div>
+                <div class="flex flex-row flex-wrap justify-center items-center gap-x-2 whitespace-nowrap">
                     <span class="editable" contenteditable="true" itemprop="address" aria-label="Location"
                         data-field="location">Andhra Pradesh, Kakinada</span>
-                </div>
-                <div class="whitespace-nowrap">
+                    <span>|</span>
                     <a href="https://www.linkedin.com/in/ksridatta/" class="editable print-visible"
                         contenteditable="true" itemprop="url" aria-label="LinkedIn profile"
                         data-field="linkedin">linkedin.com/in/ksridatta</a>
@@ -408,18 +590,15 @@
         <section class="mb-3">
             <h2 class="section-title editable" contenteditable="true">Skills</h2>
             <div class="grid grid-cols-1 gap-0.5 text-[0.81rem]">
-                <div class="flex"><span class="font-bold w-40 shrink-0 editable"
-                        contenteditable="true">Languages:</span><span class="editable w-full"
-                        contenteditable="true">Bash, Python, YAML, JSON, SQL</span></div>
-                <div class="flex"><span class="font-bold w-40 shrink-0 editable" contenteditable="true">Cloud &
-                        Orchestration:</span><span class="editable w-full" contenteditable="true">AWS (EC2, S3, IAM,
-                        VPC, EKS), Kubernetes, Docker</span></div>
-                <div class="flex"><span class="font-bold w-40 shrink-0 editable" contenteditable="true">CI/CD &
-                        IaC:</span><span class="editable w-full" contenteditable="true">GitHub Actions, Jenkins,
-                        Terraform, Ansible, Helm</span></div>
-                <div class="flex"><span class="font-bold w-40 shrink-0 editable" contenteditable="true">Tools &
-                        Monitoring:</span><span class="editable w-full" contenteditable="true">Linux, Git, Nginx,
-                        Prometheus, Grafana, ELK, CloudWatch, SonarQube</span></div>
+                <div class="flex"><span class="skill-label font-bold shrink-0 editable"
+                        contenteditable="true">Programming &amp; CS:</span><span class="editable w-full"
+                        contenteditable="true">Python, SQL, Data Structures & Algorithms (Python), HTML/CSS</span></div>
+                <div class="flex"><span class="skill-label font-bold shrink-0 editable" contenteditable="true">Cloud Technologies:</span><span class="editable w-full" contenteditable="true">AWS (EC2, S3,
+                        Lambda, DynamoDB)</span></div>
+                <div class="flex"><span class="skill-label font-bold shrink-0 editable" contenteditable="true">DevOps & Infrastructure:</span><span class="editable w-full" contenteditable="true">Docker,
+                        Jenkins, Nginx, Linux</span></div>
+                <div class="flex"><span class="skill-label font-bold shrink-0 editable" contenteditable="true">Monitoring, Version Control & APIs:</span><span class="editable w-full"
+                        contenteditable="true">Prometheus, Grafana, REST APIs, Git, GitHub</span></div>
             </div>
         </section>
 
@@ -435,16 +614,12 @@
                     </div>
                     <div class="flex justify-between font-bold text-gray-900 text-[0.83rem]">
                         <span class="editable" contenteditable="true">Cloud DevOps Intern | Datavalley Inc</span>
-                        <span class="editable" contenteditable="true">Jun 2026 - Present</span>
+                        <span class="internship-dates editable" contenteditable="true">5 Apr 2026 - 4 Jul 2026</span>
                     </div>
                     <ul class="resume-list">
-                        <li class="editable" contenteditable="true">Gaining hands-on experience in Cloud Computing and
-                            DevOps practices through structured learning and practical assignments.</li>
-                        <li class="editable" contenteditable="true">Working with AWS services, Linux administration,
-                            Git, Docker, and CI/CD concepts.</li>
-
-                        <li class="editable" contenteditable="true">Developing skills in cloud architecture,
-                            containerization, and deployment automation while working on real-world use cases.</li>
+                        <li class="editable" contenteditable="true">Completed structured, hands-on training in cloud computing and DevOps through practical assignments.</li>
+                        <li class="editable" contenteditable="true">Worked with AWS services, Linux administration, Git, Docker, and CI/CD concepts.</li>
+                        <li class="editable" contenteditable="true">Applied cloud architecture, containerization, and deployment automation skills to real-world use cases.</li>
                     </ul>
                 </div>
 
@@ -463,77 +638,59 @@
                 <div class="item-group">
                     <div class="no-print controls"><button class="btn-action" onclick="deleteItem(this)">✕</button>
                     </div>
-                    <div class="flex items-baseline text-gray-900 text-[0.83rem]">
-                        <span class="font-bold editable" contenteditable="true">TaskManager | CI/CD and DevSecOps Pipeline on Cloud</span>
-                        <a href="https://github.com/siddu-k/taskmanagercicd" class="github-link print-visible editable"
+                    <div class="project-heading flex justify-between items-start gap-2 text-gray-900 text-[0.83rem]">
+                        <div class="min-w-0">
+                            <span class="font-bold editable" contenteditable="true">Satey | Voice-Activated Emergency Alert System</span>
+                            <span class="project-stack editable" contenteditable="true">Kotlin · Android · FastAPI · Vosk · AWS Lambda · DynamoDB · Firebase Cloud Messaging</span>
+                        </div>
+                        <a href="https://github.com/siddu-k/satey_wings" class="github-link print-visible editable shrink-0"
                             contenteditable="true">GitHub -></a>
-                    </div>
-                    <ul class="resume-list">
-                        <li class="editable" contenteditable="true">Built a containerized Task Management REST API using Spring Boot, PostgreSQL, Docker, and Docker Compose, deployed on an AWS EC2 instance.</li>
-                        <li class="editable" contenteditable="true">Developed a Jenkins CI/CD pipeline to automate build, testing, Docker image creation, and image publishing to Amazon ECR.</li>
-                        <li class="editable" contenteditable="true">Integrated SonarQube, Gitleaks, and Trivy to enforce code quality, secret detection, and container security scanning.</li>
-                        <li class="editable" contenteditable="true">Implemented monitoring and observability using Prometheus and Grafana for real-time application and container metrics visualization.</li>
-                    </ul>
-                </div>
-                <div class="item-group">
-                    <div class="no-print controls"><button class="btn-action" onclick="deleteItem(this)">✕</button>
-                    </div>
-                    <div class="flex items-baseline text-gray-900 text-[0.83rem]">
-                        <span class="font-bold editable" contenteditable="true">
-                            Satey | Serverless AI Voice-Activated Emergency System
-                        </span>
-                        <a href="https://github.com/siddu-k/satey_wings" class="github-link print-visible editable"
-                            contenteditable="true">
-                            GitHub ->
-                        </a>
                     </div>
 
                     <ul class="resume-list">
                         <li class="editable" contenteditable="true">
-                            Engineered an AI-powered voice-activated safety platform featuring offline wake-word
-                            detection ("help me") via Vosk speech recognition for hands-free emergency alerts.
+                            Added offline wake-word detection with Vosk so users could trigger emergency alerts by voice.
                         </li>
                         <li class="editable" contenteditable="true">
-                            Architected a scalable, real-time backend using AWS Lambda and DynamoDB to process and distribute live location and sensor data.
+                            Used AWS Lambda and DynamoDB to process live location and sensor data.
                         </li>
                         <li class="editable" contenteditable="true">
-                            Designed an automated emergency response system with live location tracking, fall detection, auto-calling/messaging, and photo capture, pushing real-time multi-device notifications via Firebase Cloud Messaging.
+                            Added location tracking, fall detection, calls and messages, and photo capture; sent alerts to multiple devices with Firebase Cloud Messaging.
                         </li>
                     </ul>
                 </div>
                 <div class="item-group">
                     <div class="no-print controls"><button class="btn-action" onclick="deleteItem(this)">✕</button>
                     </div>
-                    <div class="flex items-baseline text-gray-900 text-[0.83rem]">
-                        <span class="font-bold editable" contenteditable="true">Autonomous AI Rover | Edge AI Navigation & IoT Telemetry</span>
-                        <a href="https://github.com/siddu-k/ATLAS_app_1" class="github-link print-visible editable"
+                    <div class="project-heading flex justify-between items-start gap-2 text-gray-900 text-[0.83rem]">
+                        <div class="min-w-0">
+                            <span class="font-bold editable" contenteditable="true">ESP32 Rover | Computer Vision and Navigation</span>
+                            <span class="project-stack editable" contenteditable="true">ESP32 · Sensors · Wi-Fi · Flask REST API · MiDaS · DeepFace · PostgreSQL</span>
+                        </div>
+                        <a href="https://github.com/siddu-k/ATLAS_app_1" class="github-link print-visible editable shrink-0"
                             contenteditable="true">GitHub -></a>
                     </div>
                     <ul class="resume-list">
-                        <li class="editable" contenteditable="true">Engineered an autonomous rover using an ESP32
-                            microcontroller with PWM motor control and compass-based navigation, interfaced with a
-                            multi-threaded Flask REST API backend.</li>
-                        <li class="editable" contenteditable="true">Implemented real-time computer vision using MiDaS for monocular depth estimation and DeepFace for facial recognition, enabling dynamic path planning, obstacle classification, and target tracking.</li>
-                        <li class="editable" contenteditable="true">Architected a modular mission control dashboard to
-                            visualize split-screen RGB/Depth video HUDs, live navigation metrics, and integrated
-                            Supabase (PostgreSQL) for remote configuration.</li>
+                        <li class="editable" contenteditable="true">Built an ESP32 rover with PWM motor control, compass navigation, sensors, and Wi-Fi-based control, connected to a multithreaded Flask REST API.</li>
+                        <li class="editable" contenteditable="true">Used MiDaS for monocular depth estimation, DeepFace for person identification, and OpenCV for object identification, path planning, and target tracking.</li>
+                        <li class="editable" contenteditable="true">Built an HTML/CSS/JavaScript dashboard showing RGB and depth video with navigation metrics, and used PostgreSQL for remote configuration.</li>
                     </ul>
                 </div>
                 <div class="item-group">
                     <div class="no-print controls"><button class="btn-action" onclick="deleteItem(this)">✕</button>
                     </div>
-                    <div class="flex items-baseline text-gray-900 text-[0.83rem]">
-                        <span class="font-bold editable" contenteditable="true">VidShare | Cloud-Native Video Platform & DevSecOps Pipeline</span>
-                        <a href="https://github.com/siddu-k/VidShare" class="github-link print-visible editable"
+                    <div class="project-heading flex justify-between items-start gap-2 text-gray-900 text-[0.83rem]">
+                        <div class="min-w-0">
+                            <span class="font-bold editable" contenteditable="true">VidShare | Video Platform</span>
+                            <span class="project-stack editable" contenteditable="true">FastAPI · PostgreSQL · Docker · AWS · GitHub Actions · Trivy · Prometheus · Grafana · Linux</span>
+                        </div>
+                        <a href="https://github.com/siddu-k/VidShare" class="github-link print-visible editable shrink-0"
                             contenteditable="true">GitHub -></a>
                     </div>
                     <ul class="resume-list">
-                        <li class="editable" contenteditable="true">Developed a FastAPI and PostgreSQL video platform,
-                            containerizing the stack with Docker and Docker Compose for AWS deployment.</li>
-                        <li class="editable" contenteditable="true">Implemented a GitHub Actions CI/CD pipeline
-                            automating Pytest, Flake8 checks, and Nginx reverse proxy configuration.</li>
-                        <li class="editable" contenteditable="true">Integrated security scanning (Trivy, Gitleaks, ZAP,
-                            Nmap) and established observability using Prometheus and Grafana on Ubuntu Linux.</li>
+                        <li class="editable" contenteditable="true">Built a video platform with FastAPI and PostgreSQL, then packaged it with Docker and Docker Compose for AWS deployment.</li>
+                        <li class="editable" contenteditable="true">Configured a GitHub Actions CI/CD workflow to run Pytest and Flake8 and set up an Nginx reverse proxy.</li>
+                        <li class="editable" contenteditable="true">Added Trivy, Gitleaks, ZAP, and Nmap security scans and Prometheus and Grafana monitoring on Ubuntu Linux.</li>
                     </ul>
                 </div>
 
@@ -552,12 +709,11 @@
                     <div class="no-print controls"><button class="btn-action" onclick="deleteItem(this)">✕</button>
                     </div>
                     <ul class="resume-list">
-                        <li class="editable" contenteditable="true">Selected by AWS as Student Builder Campus Leader to
-                            organize workshops and guide the student community.</li>
-                        <li class="editable" contenteditable="true">Project Admin & Mentor for GirlScript Summer of
-                            Code, guiding open-source contributions.</li>
-                        <li class="editable" contenteditable="true">Awarded 80% scholarship for the HEProAI DevOps
-                            Fellowship in AI Product Development.</li>
+                        <li class="editable" contenteditable="true">Selected by AWS as Student Builder Group Leader; built a community of 500+ members.</li>
+                        <li class="editable" contenteditable="true">Served as a Project Admin and Mentor for GirlScript Summer of Code, guiding open-source contributors.</li>
+                        <li class="editable" contenteditable="true">Received an 80% scholarship for the HEProAI DevOps Fellowship in AI Product Development.</li>
+                        <li class="editable" contenteditable="true">Open-sourced <a href="https://github.com/siddu-k/bashmanager" class="print-visible highlight-link" contenteditable="false" target="_blank" rel="noopener noreferrer">BashManager</a> on GitHub; the repository has 45 forks and 8 stars.</li>
+                        <li class="editable" contenteditable="true">Selected as a Google Student Ambassador for 2026.</li>
                     </ul>
                 </div>
             </div>
@@ -569,7 +725,6 @@
             <ul class="grid grid-cols-2 gap-x-4 gap-y-1 text-[0.76rem] text-gray-800 list-disc ml-4">
                 <li class="editable" contenteditable="true"><b>OCI AI Foundations Associate</b> | Oracle, 2025</li>
                 <li class="editable" contenteditable="true"><b>AWS Cloud Practitioner Essentials</b> | AWS, 2025</li>
-                <li class="editable" contenteditable="true"><b>OCI Cloud Foundations Associate</b> | Oracle, 2025</li>
                 <li class="editable" contenteditable="true"><b>AWS Cloud Security Foundations</b> | AWS, 2026</li>
                 <li class="editable" contenteditable="true"><b>Network Security</b> | ISC2, 2026</li>
             </ul>
@@ -622,6 +777,18 @@
             const nameEl = document.getElementById('user-name');
             const name = nameEl ? nameEl.innerText.trim().replace(/\s+/g, '_') : 'Resume';
             return `${name}_Resume`;
+        }
+
+        function toggleRoleTitle(isVisible) {
+            document.getElementById('user-role').style.display = isVisible ? '' : 'none';
+        }
+
+        function toggleBlueSectionHeadings(isBlue) {
+            document.getElementById('resume').classList.toggle('blue-section-headings', isBlue);
+        }
+
+        function setResumeTemplate(template) {
+            document.getElementById('resume').classList.toggle('classic-template', template === 'classic');
         }
 
         function triggerPrint() {
@@ -748,7 +915,8 @@
 
         // Click handler to prevent link activation during edit mode
         document.getElementById('resume').addEventListener('click', (e) => {
-            if (e.target.tagName === 'A') {
+            const link = e.target.closest('a');
+            if (link && link.isContentEditable) {
                 e.preventDefault();
                 handleSelection();
             }
