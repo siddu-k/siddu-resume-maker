@@ -1056,10 +1056,12 @@
         const quantifiedCount = allBullets.filter((b) => /\d+[%+kKmM]?|\b\d{4}\b/.test(b)).length;
 
         const summarySection = sections.find((s) => s.type === 'summary');
+        const showSummaryCheck = Boolean(summarySection);
         const summaryWords = summarySection
             ? stripHtmlToText(summarySection.content).split(/\s+/).filter(Boolean).length
             : 0;
-        const hasGoodSummary = summaryWords >= 20;
+        const hasGoodSummary = !showSummaryCheck || summaryWords >= 20;
+        const showRole = !(state && state.settings && state.settings.showRoleTitle === false);
 
         const asciiArrowHits = [];
         sections.forEach((s) => {
@@ -1130,11 +1132,13 @@
                 detail: 'Exports native WordprocessingML paragraphs & hyperlinks (no tables or altChunk).'
             },
             {
-                label: 'Profile summary included',
+                label: 'Profile summary',
                 pass: hasGoodSummary,
-                detail: hasGoodSummary
-                    ? `${summaryWords}-word overview covering skills, experience, and goal.`
-                    : 'Add a visible Summary section (20+ words) at the top.'
+                detail: !showSummaryCheck
+                    ? 'Hidden (optional) — click "+ Summary" in the sidebar to show it.'
+                    : hasGoodSummary
+                      ? `${summaryWords}-word overview covering skills, experience, and goal.`
+                      : 'Expand your visible Summary section to at least 20 words.'
             },
             {
                 label: 'Clean punctuation & symbols',
@@ -1145,9 +1149,15 @@
                         : `Found ${asciiArrowHits.length} ASCII arrow(s) ("->" / "<-"); remove arrows or use clean text.`
             },
             {
-                label: 'Name & role present',
-                pass: Boolean(name && role),
-                detail: name && role ? `${name} · ${role}` : 'Add both your full name and target role.'
+                label: showRole ? 'Name & role present' : 'Name present',
+                pass: showRole ? Boolean(name && role) : Boolean(name),
+                detail: showRole
+                    ? name && role
+                        ? `${name} · ${role}`
+                        : 'Add both your full name and target role.'
+                    : name
+                      ? `${name} (role title hidden)`
+                      : 'Add your full name.'
             },
             {
                 label: 'Email & phone detected',

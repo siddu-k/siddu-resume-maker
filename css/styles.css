@@ -1037,6 +1037,54 @@ body {
     background: #4b5563;
 }
 
+.toolbar-btn.is-active {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.toolbar-action-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 4px;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #e5e7eb;
+    background: #374151;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.toolbar-action-btn.hidden {
+    display: none;
+}
+
+.toolbar-apply-btn {
+    background: #059669;
+    color: #ffffff;
+}
+
+.toolbar-apply-btn:hover {
+    background: #10b981;
+}
+
+.toolbar-unlink-btn:hover {
+    background: #d97706;
+    color: #ffffff;
+}
+
+.toolbar-close-btn:hover {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+::highlight(pending-link) {
+    background-color: rgba(37, 99, 235, 0.25);
+    color: inherit;
+}
+
 .toolbar-select {
     background: #374151;
     color: white;
@@ -1376,6 +1424,12 @@ body {
     text-decoration: underline;
 }
 
+#resume .inline-link {
+    color: #2563eb;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
 .item-group {
     position: relative;
     margin-bottom: 0.26rem;
@@ -1459,6 +1513,39 @@ header h1 {
     color: #2563eb !important;
 }
 
+/* Floating Side GitHub Contribute Button */
+.github-contribute-btn {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 60;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.45rem 0.8rem;
+    border-radius: 9999px;
+    background-color: var(--ink-primary);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    font-family: var(--ui-font);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.28);
+    transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.github-contribute-btn:hover {
+    background-color: #1e293b;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px -4px rgba(15, 23, 42, 0.35);
+}
+
+.github-contribute-btn:focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 2px;
+}
+
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
     *,
@@ -1501,7 +1588,8 @@ header h1 {
     .studio-sidebar,
     .stage-topbar,
     #floating-toolbar,
-    #a4-height-probe {
+    #a4-height-probe,
+    .github-contribute-btn {
         display: none !important;
     }
 
@@ -1511,9 +1599,15 @@ header h1 {
     }
 
     .print-visible {
-        display: inline-block !important;
+        display: inline !important;
         text-decoration: none !important;
         color: #2563eb !important;
+    }
+
+    .inline-link,
+    .highlight-link,
+    .github-link {
+        text-decoration: underline !important;
     }
 
     .resume-container {

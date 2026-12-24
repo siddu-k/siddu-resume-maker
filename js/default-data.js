@@ -8,10 +8,10 @@
     };
 
     app.DEFAULT_RESUME = {
-        schemaVersion: 4,
+        schemaVersion: 5,
         settings: {
             template: 'modern',
-            showRoleTitle: true,
+            showRoleTitle: false,
             blueSectionHeadings: true,
             density: 'normal'
         },
@@ -72,7 +72,7 @@
                 id: 'summary',
                 type: 'summary',
                 title: 'Summary',
-                visible: true,
+                visible: false,
                 content:
                     'Results-driven DevOps Engineer with hands-on internship and project experience automating AWS cloud infrastructure, Docker containerization, and CI/CD pipelines. Proficient in Python, Linux administration, GitHub Actions, Jenkins, Nginx, and observability using Prometheus and Grafana. Seeking an entry-level DevOps or Cloud Engineering role to build secure, scalable, and highly available production systems.'
             },

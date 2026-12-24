@@ -2,8 +2,13 @@
     'use strict';
 
     const app = (global.ResumeApp = global.ResumeApp || {});
-    const STORAGE_KEY = 'siddu_resume_builder_v4';
-    const LEGACY_KEYS = ['siddu_resume_builder_v1', 'siddu_resume_builder_v2', 'siddu_resume_builder_v3'];
+    const STORAGE_KEY = 'siddu_resume_builder_v5';
+    const LEGACY_KEYS = [
+        'siddu_resume_builder_v1',
+        'siddu_resume_builder_v2',
+        'siddu_resume_builder_v3',
+        'siddu_resume_builder_v4'
+    ];
 
     const ALLOWED_TAGS = new Set(['B', 'STRONG', 'I', 'EM', 'U', 'S', 'SPAN', 'FONT', 'A', 'BR']);
     const STRIP_COMPLETELY = new Set(['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED']);
